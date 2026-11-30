@@ -18,7 +18,7 @@ Bảng dùng số mục in trong từng notebook. **01** là chương EDA, **02*
 | IQR, Z-score, Isolation Forest, LOF, DBSCAN | 02 §6.1–6.2 | Đạt | IQR và ngưỡng Z tuyệt đối 3. IF đủ ba mức 0,01 / 0,05 / 0,10. LOF đủ 10 / 20 / 50 láng giềng. DBSCAN có mốc tham chiếu và bảng độ nhạy 3 × 3. |
 | Tỉ lệ phát hiện và mức trùng giữa phương pháp | 02 §6.2–6.3 | Đạt | `flag_counts`, biểu đồ chín tỉ lệ và heatmap `jaccard` 9 × 9. IQR đánh dấu 41,66%, DBSCAN 5,60%. Jaccard cao nhất ngoài đường chéo là 0,599 giữa Z-score và IF10%. |
 | KS trước/sau khi loại ngoại lai, kết luận xử lý | 02 §6.4 và nhận xét | Đạt | `ks_effect` có 54 khoảng cách KS. So với 999 lần bỏ ngẫu nhiên cùng số dòng, hiệu chỉnh theo chín cấu hình. D lớn nhất của IQR là 0,1694 ở giờ làm. Bài giải thích lý do giữ toàn bộ dòng. |
-| Min–Max, Z-score, Robust và Quantile | 02 §7.1 | Đạt | Có cả hai đích uniform/normal. `scale_stats7` có 36 dòng × 10 chỉ số, hai hình violin có cột dữ liệu gốc. `levene7` giữ W, p gốc và p hiệu chỉnh của 30 phép thử. |
+| Min–Max, Z-score, Robust và Quantile | 02 §7.1 | Đạt | Có cả hai đích uniform/normal. `scale_stats7` có 36 dòng × 10 chỉ số, hai hình violin có cột dữ liệu gốc. Sau ma trận p Bonferroni, bảng chi tiết từ `levene7` hiển thị W, p gốc và p Bonferroni cho cả 30 phép thử (5 phương pháp × 6 thuộc tính). |
 | One-Hot, Ordinal, Frequency, Binary với trên 20 mức | 02 §7.2–7.3 | Đạt | `native-country` có 41 mức ở phần học và được mã hóa thành 6 bit. Nhận xét so sánh số chiều, F1 và trường hợp gặp nhãn mới. |
 | Target Encoding dùng CV tránh lộ nhãn | 02 §7.2 | Đạt | Mỗi dòng học nhận mã từ bốn fold khác. Prior, thống kê đích và giá trị điền đều lấy từ phía học. Mã cho validation dùng `y7_fit`. |
 | Đánh giá đa cộng tuyến sau từng cách mã hóa | 02 §7.3 | Đạt | `vif_details7` chứa R² hồi quy phụ và VIF theo từng cột. `encoding_scores7` tổng hợp đủ năm cách. Liên hệ VIF vô hạn với hai cách biểu diễn học vấn. |
@@ -28,7 +28,7 @@ Bảng dùng số mục in trong từng notebook. **01** là chương EDA, **02*
 | PCA, t-SNE, UMAP | 02 §8.5 và ô Markdown cuối | Đạt | Cùng mẫu 2.000 dòng. Hai trục PCA giải thích 26,04%. `umap.UMAP(...).fit_transform(sample8)` dùng `umap-learn 0.6.0`. Silhouette theo nhãn lần lượt 0,1644 / 0,1738 / 0,2309. Đã kiểm mã, hình và nhận xét cuối. |
 | Tái cân bằng lớp bằng SMOTE, ADASYN, lấy mẫu giảm và chấm trên test gốc | Mục nâng cao của đề | Nâng cao | Chưa triển khai. Nếu làm về sau, đề yêu cầu precision, recall, F1-macro, AUC-ROC và giải thích thứ tự chia tập. |
 | Mỗi kỹ thuật có giải thích, code, kết quả, nhận xét cuối | Hai notebook, đặc biệt 01 §1–5 và 02 §5–8 | Đạt | Cả 66 ô Markdown đều có nội dung. Đã đọc các kết luận, kể cả Mục 8 về thứ hạng, CV, hai cột học vấn và giới hạn của phép chiếu. |
-| Kết quả định lượng được in/hiển thị và có biến Python để tra | 01 §2.2, 02 §5.3.1, §6.1, §8.4 | Đạt | Bốn phần số liệu bổ sung đã có trong output của notebook và trong HTML. Các mốc F1, p, RMSE, VIF, KS và silhouette cũ khớp khi chạy lại ở độ chính xác đã in. |
+| Kết quả định lượng được in/hiển thị và có biến Python để tra | 01 §2.2, 02 §5.3.1, §6.1, §7.1, §8.4 | Đạt | Các bảng số liệu đã có trong output của notebook và trong HTML, gồm cả bảng Levene chi tiết ở §7.1. Các mốc F1, p, RMSE, VIF, KS và silhouette cũ khớp khi chạy lại ở độ chính xác đã in. |
 | Phạm vi đánh giá và diễn giải về leakage | 01 §1, 02 §5, §7.2, §8.1–8.5 | Đạt | Đã chỉ rõ validation từng tham gia chọn cách điền, các thống kê được học lại trong fold, và mỗi dòng train được chấm một lần. CV đánh giá bộ chọn dưới chiến lược điền cố định. |
 | Mã Python, hướng dẫn môi trường, khả năng tái tạo | README, requirements.txt, hai notebook | Đạt | Môi trường mới dùng CPython 3.12.10, biệt lập khỏi site-packages hệ thống. Cài đúng các phiên bản trong requirements và pip check thành công. Hai notebook chạy hết từ hai kernel mới. |
 | Cấu trúc nguồn book, README nộp bài, build và GitHub Pages | book/index.md, cấu hình, mục lục, README | Đạt một phần | Có tên và MSSV, lệnh cài/chạy/build, trang đầu và hai chương Adult. Bản build cục bộ đạt. Còn xuất bản và kiểm tra link GitHub Pages khi hoàn thiện cuốn sách. |
@@ -62,9 +62,11 @@ Hai notebook dùng cùng một bản ZIP gốc lấy từ UCI. Sau khi một l�
 |---|---|
 | Môi trường | Cài từ `requirements.txt` trong venv độc lập trên Windows, CPython 3.12.10. `pip check` báo không có xung đột. Dùng nbclient 0.10.2 và ipykernel 7.3.0. |
 | Notebook 01 | Chạy liền mạch 14/14 ô code trong 43,7 giây, đánh số 1–14. Lưu năm hình và bảng phân vị mới. |
-| Notebook 02 | Chạy liền mạch 32/32 ô code trong 963,2 giây (16 phút 03 giây), đánh số 1–32. Ô UMAP hoàn tất trong cùng kernel. CV lồng nhau mất khoảng 303 giây, bốn mặt nạ bổ sung 156 giây, khảo sát DBSCAN 150 giây. |
+| Notebook 02 trước khi bổ sung bảng Levene | Chạy liền mạch 32/32 ô code trong 963,2 giây (16 phút 03 giây), đánh số 1–32. Ô UMAP hoàn tất trong cùng kernel. CV lồng nhau mất khoảng 303 giây, bốn mặt nạ bổ sung 156 giây, khảo sát DBSCAN 150 giây. |
 | Đối chiếu với bản lưu trước | Tất cả phần stdout cũ nằm trong output mới ở độ chính xác hiển thị. Giá trị trong hai bảng HTML khớp. Không có ô code lỗi. Ở §8.5, tqdm có cảnh báo về widget thanh tiến độ IProgress. Điểm silhouette PCA/t-SNE/UMAP lần lượt vẫn là 0,1644 / 0,1738 / 0,2309. |
 | Build và kiểm tra HTML | Jupyter Book 1.0.4.post1 và Sphinx 7.4.7 dựng lại với `--all --warningiserror --keep-going`, mã thoát 0. Trang đầu ghi Trần Vinh Quang, MSSV 24127523 và liên kết tới cả hai chương. HTML có 5 + 7 hình, tất cả file ảnh tồn tại. Cả 66 ô dữ liệu của bảng EDA và 360 ô của bảng chuẩn hóa khớp notebook. Kiểm tra thấy đủ bốn phần số liệu mới, các công thức và các mốc F1, p, silhouette. |
+
+Lần cập nhật bảng Levene ở §7.1 đã chạy lại ba ô nạp Adult, chuẩn hóa và kiểm định trong một kernel sạch. Cả 30 dòng của bảng chi tiết khớp với `levene7` ở độ chính xác hiển thị. Bảng p Bonferroni ban đầu khớp nguyên văn với output đã lưu trước đó. Đã kiểm tra định dạng notebook và dựng lại sách với `--warningiserror` (mã thoát 0). Trang HTML chứa cả bảng ban đầu và đủ 30 dòng của bảng chi tiết.
 
 ## Phần còn lại trước khi nộp
 
