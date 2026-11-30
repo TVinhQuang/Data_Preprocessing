@@ -2,7 +2,11 @@
 
 **Phần (a) · Adult.** Đã hoàn thiện notebook EDA theo phản hồi của giảng viên. Mục 4 có bảng kiểu dữ liệu, số dòng thiếu và tỉ lệ thiếu trên train cho cả 14 thuộc tính đầu vào. [Mở notebook EDA](book/01_EDA_tabular.ipynb)
 
-**Phần (a) · Tiền xử lý.** Mục 8 đã có bảng F1 theo số thuộc tính, kết quả đối chứng hai cột học vấn và hình PCA/t-SNE. Việc tiếp theo là viết ô “Nhận xét kết quả chọn và giảm chiều đặc trưng” ở cuối notebook. [Mở notebook tiền xử lý Adult](book/02_preprocessing_tabular.ipynb)
+**Phần (a) · Tiền xử lý.** Đã hoàn tất Mục 5–8. Bảng năm lần che ở Mục 5.3.1 đã hiển thị đủ. Nhận xét cuối Mục 8 khớp với bảng F1 và kết quả của ba phép chiếu. Phần mất cân bằng lớp là mục nâng cao còn mở. [Mở notebook tiền xử lý Adult](book/02_preprocessing_tabular.ipynb)
+
+**Bước bắt buộc kế tiếp · IMDb.** Tải hai tập có nhãn, kiểm tra số bài theo nhãn và theo tập. Sau đó phân tích độ dài bài đánh giá trên train trước khi làm sạch văn bản.
+
+Đã bổ sung bốn phần số liệu, làm rõ việc chọn cách điền và đơn vị đánh giá theo dòng. Dự án có trang giới thiệu và mục lục cho hai chương Adult. [Checklist, kết quả kiểm tra leakage và bằng chứng chạy lại](KIEM_TRA_PHAN_A.md)
 
 ## Phần (a) · Dữ liệu bảng Adult Census Income · 30%
 
@@ -16,7 +20,7 @@
 | Xong | 5. So sánh cách điền khuyết · notebook 02 | Bảy cấu hình số trên năm mặt nạ MCAR, hai kịch bản cho việc làm và 30 lần che quốc gia. Đã lưu trung bình, SD và nhận xét. Chọn mode toàn cột cho `workclass`, `native-country` và mode theo nhóm cho `occupation`. |
 | Xong | **6. Phát hiện ngoại lai** | Đã lưu biểu đồ chín cấu hình, heatmap Jaccard, KS đối chứng với bỏ ngẫu nhiên và chín tổ hợp DBSCAN. Giữ min_samples = 12, thay eps quanh mốc gốc ±10% cho tỉ lệ nhiễu từ 4,42% đến 7,58%. |
 | **Hoàn tất** | 7. Chuẩn hóa và mã hóa | Đã so sánh năm cấu hình chuẩn hóa với dữ liệu gốc và năm cách mã hóa trên cùng tập đánh giá. Nhận xét của người học khớp với kết quả về hai cột vốn, kiểm định Levene, F1 và thông tin học vấn trùng lặp. |
-| **Chờ nhận xét** | 8. Chọn và giảm chiều đặc trưng | Đã lưu đồ thị F1, heatmap thứ hạng của sáu phương pháp, đối chứng học vấn và hai hình PCA/t-SNE. Mục 8.4 giải thích giới hạn khi các bộ lọc dùng tập thuộc tính ứng viên khác nhau. |
+| Xong | 8. Chọn và giảm chiều đặc trưng | Đã lưu đồ thị F1, heatmap thứ hạng và đối chứng học vấn. Mục 8.2 có giả thuyết ANOVA/Chi-square và số đếm kỳ vọng của fold 1. Mục 8.4 giải thích giới hạn khi so các bộ lọc. Mục 8.5 có hình PCA, t-SNE và UMAP trên cùng mẫu. UMAP dùng `umap-learn 0.6.0`, silhouette theo nhãn đạt 0,2309. |
 | Chưa làm | Nâng cao · Mất cân bằng lớp | So sánh SMOTE, ADASYN và lấy mẫu giảm nếu thực hiện mục điểm thưởng. Đánh giá trên tập test gốc. |
 
 ## Phần (b) · Văn bản IMDb Movie Reviews · 30%
@@ -33,9 +37,10 @@
 ## Jupyter Book và nộp bài · 40% cho chất lượng mã và book
 
 - [x] Tạo mốc mã nguồn đến Mục 8, gồm hai notebook có output, đề bài, README và tài liệu theo dõi tiến độ. [Repository đồ án](https://github.com/TVinhQuang/Data_Preprocessing)
-- [ ] Hoàn thiện README dùng khi nộp bài với họ tên, MSSV, hướng dẫn cài đặt môi trường và build Jupyter Book.
+- [x] Ghi họ tên Trần Vinh Quang, MSSV 24127523, hướng dẫn cài môi trường và lệnh chạy, build trong README.
 - [ ] Hoàn thiện các chương của hai phần. Mỗi kỹ thuật có lý thuyết, code, kết quả và nhận xét so sánh.
-- [ ] Chạy lại toàn bộ notebook từ đầu, build book và kiểm tra trang đã xuất bản trên GitHub Pages.
+- [x] Chạy lại Phần A từ hai kernel sạch (14/14 và 32/32 ô), dựng Jupyter Book cục bộ và kiểm tra hình, bảng số, công thức, liên kết của ba trang.
+- [ ] Khi hoàn thiện cả hai phần, build cuốn sách đầy đủ, xuất bản và kiểm tra link GitHub Pages.
 - [ ] Nộp một link GitHub Pages của cuốn book lên Moodle.
 
-Cập nhật ngày 28/11/2026. Khi hoàn thành hoặc chuyển bước, cập nhật dòng trạng thái tương ứng và việc cần làm ở đầu trang. [Đề bài và tiêu chí chấm](preprocessing.md)
+Cập nhật ngày 30/11/2026. Khi hoàn thành hoặc chuyển bước, cập nhật dòng trạng thái tương ứng và việc cần làm ở đầu trang. [Đề bài và tiêu chí chấm](preprocessing.md)

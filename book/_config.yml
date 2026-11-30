@@ -1,0 +1,11 @@
+title: Tiền xử lý dữ liệu
+author: Trần Vinh Quang
+only_build_toc_files: true
+
+# Các notebook được chạy và lưu trước khi dựng HTML.
+execute:
+  execute_notebooks: "off"
+
+sphinx:
+  config:
+    language: vi
