@@ -4,3 +4,5 @@ __pycache__/
 .venv/
 .venv-book/
 book/_build/
+/data/raw/
+/data/processed/imdb_cleaning_views.jsonl.gz
