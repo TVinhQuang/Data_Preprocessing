@@ -6,3 +6,4 @@ __pycache__/
 book/_build/
 /data/raw/
 /data/processed/
+/CODEX_PROGRESS.md
