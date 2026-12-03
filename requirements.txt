@@ -6,6 +6,7 @@ scikit-learn==1.9.1
 matplotlib==3.10.7
 missingno==0.5.2
 nltk==3.10.4
+torch==2.10.0
 # Môi trường chạy Jupyter, trình bày bảng và dựng sách
 ipython==9.15.0
 ipykernel==7.3.0

@@ -1,6 +1,6 @@
 # Đối chiếu Phần A · Adult Census Income
 
-Ngày 30/11/2026. **Phần A đủ điều kiện tạm chốt.** Hai chương chạy liên tục từ hai kernel sạch và bản Jupyter Book cục bộ đã qua kiểm tra HTML. Trong 24 tiêu chí dưới đây có 22 đạt, một đạt một phần vì còn xuất bản GitHub Pages, và một mục nâng cao.
+Cập nhật ngày 03/12/2026. **Phần A đủ điều kiện tạm chốt.** Các lần chạy sạch của hai chương được ghi theo từng phiên bản bên dưới. Ở lần kiểm định toàn sách ngày 03/12/2026, chương 01 và 02 chạy liền mạch trong hai kernel mới, lần lượt đạt 14/14 và 47/47 ô code. Bảng ngưỡng, bảng metric và bảng kiểm thử của §9 khớp bản nghiên cứu đã chốt. Bản Jupyter Book cục bộ đã qua kiểm tra HTML. Trong 24 tiêu chí dưới đây có 22 đạt, một đạt một phần vì còn xuất bản GitHub Pages, và một mục nâng cao đã thực hiện.
 
 Bảng dùng số mục in trong từng notebook. **01** là chương EDA, **02** là chương tiền xử lý. Ba nhóm điểm Phần A lần lượt là EDA và MCAR (10%), ngoại lai và mã hóa (10%), chọn đặc trưng và CV F1 (10%). Các kỹ thuật bắt buộc trong nội dung đề cũng được đối chiếu dưới đây. [Đề và rubric](preprocessing.md) · [Notebook 01](book/01_EDA_tabular.ipynb) · [Notebook 02](book/02_preprocessing_tabular.ipynb)
 
@@ -26,12 +26,27 @@ Bảng dùng số mục in trong từng notebook. **01** là chương EDA, **02*
 | Random Forest, Gradient Boosting, RFE kèm CV | 02 §8.3–8.4 | Đạt | Gộp độ quan trọng theo thuộc tính gốc. RFE loại từng nhóm và chọn k bằng ba fold trong. Cả năm lượt chọn giữ 14 thuộc tính. |
 | CV F1 5-fold, đường F1 theo số đặc trưng và nhận xét cuối | 02 §8.1, §8.4, ô Markdown cuối | Đạt | `fold_results8`, `summary8`, `control_scores8` lưu kết quả. Mốc 14 thuộc tính là 0,7825 (SD 0,0047), tám thuộc tính theo Gradient Boosting là 0,7797 (SD 0,0056). Có đường F1, thanh SD, heatmap hạng và giải thích giới hạn do tập ứng viên khác nhau. |
 | PCA, t-SNE, UMAP | 02 §8.5 và ô Markdown cuối | Đạt | Cùng mẫu 2.000 dòng, seed 42. Hai trục PCA giải thích 26,04% phương sai. Hàm `umap_2d` tự dựng đồ thị mờ rồi tối ưu tọa độ bằng NumPy và SciPy. Silhouette theo nhãn lần lượt là 0,1644 / 0,1738 / 0,2183. |
-| Tái cân bằng lớp bằng SMOTE, ADASYN, lấy mẫu giảm và chấm trên test gốc | Mục nâng cao của đề | Nâng cao | Chưa triển khai. Nếu làm về sau, đề yêu cầu precision, recall, F1-macro, AUC-ROC và giải thích thứ tự chia tập. |
+| Tái cân bằng lớp bằng SMOTE, ADASYN, lấy mẫu giảm và chấm trên test gốc | 02 §9.1–9.12 | Nâng cao · đã đạt | Cùng năm fold và baseline Mục 8. Trên 16.281 dòng test gốc, baseline đạt Macro-F1 0,78156. ADASYN nâng recall lớp >50K từ 0,59646 lên 0,88430, thêm ròng 1.107 TP và 2.287 FP. Trên cùng test, baseline đổi ngưỡng đạt Macro-F1 0,789852 và Class Weight đạt Balanced Accuracy 0,818924. Các bảng có đủ chỉ số từng lớp, đường cong, chi phí và độ nhạy theo 14 thuộc tính trùng. |
 | Mỗi kỹ thuật có giải thích, code, kết quả, nhận xét cuối | Hai notebook, đặc biệt 01 §1–5 và 02 §5–8 | Đạt | Cả 66 ô Markdown đều có nội dung. Đã đọc các kết luận, kể cả Mục 8 về thứ hạng, CV, hai cột học vấn và giới hạn của phép chiếu. |
 | Kết quả định lượng được in/hiển thị và có biến Python để tra | 01 §2.2, 02 §5.3.1, §6.1, §7.1, §8.4–8.5 | Đạt | Output có bảng Levene chi tiết và các mốc F1, p, RMSE, VIF, KS khớp bản trước ở độ chính xác đã in. Điểm của ba phép chiếu nằm trong `projection_scores8`. |
 | Phạm vi đánh giá và diễn giải về leakage | 01 §1, 02 §5, §7.2, §8.1–8.5 | Đạt | Đã chỉ rõ validation từng tham gia chọn cách điền, các thống kê được học lại trong fold, và mỗi dòng train được chấm một lần. CV đánh giá bộ chọn dưới chiến lược điền cố định. |
 | Mã Python, hướng dẫn môi trường, khả năng tái tạo | README, requirements.txt, hai notebook | Đạt | Môi trường mới dùng CPython 3.12.10, biệt lập khỏi site-packages hệ thống. Cài đúng các phiên bản trong requirements và pip check thành công. Hai notebook chạy hết từ hai kernel mới. |
 | Cấu trúc nguồn book, README nộp bài, build và GitHub Pages | book/index.md, cấu hình, mục lục, README | Đạt một phần | Có tên và MSSV, lệnh cài/chạy/build, trang đầu và hai chương Adult. Bản build cục bộ đạt. Còn xuất bản và kiểm tra link GitHub Pages khi hoàn thiện cuốn sách. |
+
+Ở phiên bản trước khi thêm §9.6, Mục 9 đã chạy trong một kernel kiểm chứng riêng và tái hiện khi chạy toàn bộ 39 ô code của chương 02 từ kernel sạch. Đã tính lại các chỉ số từ 130.244 dự đoán ngoài fold và 65.124 dự đoán test. Hai lượt khớp dự đoán, số mẫu và các chỉ số. Bản sách cục bộ có 5 bảng và 1 hình cho Mục 9.
+
+### Nghiệm thu phần bổ sung cuối Adult
+
+| Kiểm tra | Bằng chứng |
+|---|---|
+| Bảo toàn nghiên cứu cũ | SHA-256 của 90 ô đầu, gồm source và output, vẫn là `1242e3d344cc240a763c7cb26e0f68ca795e260a8b86c4898a7dc38ffc62de71`. Dự đoán và điểm từ bốn mô hình cũ được đọc từ gói §9.5 sau khi kiểm tra checksum và khóa dòng. |
+| Trọng số, ngưỡng và metric | Tại §9.11, kiểm tra trọng số bằng dữ liệu tính tay và sáu lượt fit thực. Đã đối chiếu 30 bộ điểm có giá trị bằng nhau và một ca hòa trong dung sai. Metric hai lớp, ROC-AUC và AP khớp ví dụ tính tay. Tính lại các chỉ số cũ cho bốn mô hình trên năm fold và test. ROC-AUC và AP của baseline khớp chính xác ở hai ngưỡng trên năm fold và cả hai tập test. |
+| Trùng thuộc tính | Khóa tuple đối chứng khớp mặt nạ và vị trí dòng train đầu tiên trên cả 16.281 dòng test. Có 26 dòng trùng ít nhất một dòng train theo 14 thuộc tính thô. Cả sáu phương án dùng chung 16.255 dòng trong phân tích phụ. |
+| Tái lập kết quả | Runner thực thi 8/8 ô code bổ sung từ kernel mới với định nghĩa tiền xử lý gốc. Bản cuối có 105 ô, 47/47 ô code biên dịch thành công. Lượt này tái sử dụng kết quả cũ và chỉ fit sáu lượt Class Weight. Gói bổ sung có 12 bảng, bốn hình PNG và checksum. |
+| Bản đọc | Jupyter Book build với `--all --warningiserror --keep-going`, mã thoát 0, chế độ `execute_notebooks: off`. Đã đối chiếu đủ bảy mục 9.6–9.12, tám bảng HTML và bốn hình trong trang Adult. |
+| Phạm vi kết luận | Đổi ngưỡng nâng Macro-F1 test từ 0,781560 lên 0,789852, đồng thời tăng 430 dự đoán dương đúng và 565 báo dương nhầm. Class Weight và lấy mẫu giảm đạt cùng recall lớp dương với số mẫu train lần lượt là 32.561 và 15.682. Đây là so sánh mô tả trên Adult. Điểm OOF ở ngưỡng đã chọn dùng cho lựa chọn, và các mô hình fold có thể có thang điểm khác mô hình cuối. |
+
+Mã kiểm thử, số liệu và biểu đồ nằm trong notebook. Có thể tái hiện riêng phần bổ sung bằng runner và gói kết quả của §9.5. [Notebook](book/02_preprocessing_tabular.ipynb) · [Runner](scripts/run_adult_balance_extension.py)
 
 ## Dữ liệu đi qua các bước đánh giá như thế nào?
 
@@ -42,6 +57,7 @@ Bảng dùng số mục in trong từng notebook. **01** là chương EDA, **02*
 | Chọn cách điền và đánh giá mã hóa | Mục 5 dùng các giá trị thuộc tính đã biết ở validation để chọn cách điền. Mục 7 tái sử dụng chính phép chia đó khi so cách mã hóa. Nhãn thu nhập validation chỉ dùng lúc đánh giá mô hình hoặc so phương sai giữa lớp. Các F1 ở đây là so sánh nội bộ sau khi đã chọn cách điền. |
 | Chọn đặc trưng | Mục 8 bắt đầu từ `X_train` gốc. Trong từng fold ngoài, `prepare_fold8` học lại các giá trị điền, scaler và One-Hot. Bộ lọc và mô hình cây dùng nhãn phía học. RFE chạy lại tiền xử lý trong cả ba fold trong. Quyết định *dùng loại bộ điền nào* từ Mục 5 được giữ cố định xuyên suốt, nên CV đánh giá các bộ chọn dưới quyết định đó. |
 | Đơn vị quan sát | Với đúng 14 thuộc tính, 26/16.281 dòng test trùng bộ giá trị với ít nhất một dòng train (23 dòng còn trùng cả nhãn). Trong các fold ngoài, số dòng đánh giá trùng bộ giá trị với phía học lần lượt là 9, 7, 9, 8, 4. Adult không cung cấp ID cá nhân để kết luận đó là cùng người. Chỉ số dòng xác nhận mỗi **dòng** được chấm một lần. |
+| Tái cân bằng lớp | §9 dùng lại từng phần fit/validation ở §8. Sampler chỉ nhận phần fit sau điền thiếu, chuẩn hóa và mã hóa. Baseline khớp từng fold khi dùng đủ 14 thuộc tính. Bảng OOF và test có khóa vị trí dòng, dự đoán và điểm quyết định để tính lại chỉ số. |
 | Giảm chiều | PCA fit trên toàn train để minh họa. t-SNE và UMAP fit trên cùng 2.000 dòng. Nhãn dùng để lấy mẫu phân tầng, tô màu và tính silhouette. Tọa độ của ba phép chiếu không đi vào quy trình tính F1. |
 
 ## Những điểm đã chỉnh theo kiểm toán
@@ -70,4 +86,4 @@ Lần cập nhật bảng Levene ở §7.1 đã chạy lại ba ô nạp Adult, 
 
 ## Phần còn lại trước khi nộp
 
-Phần B IMDb đã hoàn thành Text EDA, gồm kiểm tra dữ liệu, độ dài và từ vựng trên train. Bước tiếp theo là tiền xử lý văn bản. Mục điểm thưởng tái cân bằng Adult còn mở. Sau khi hoàn thiện cuốn sách, cần xuất bản trên GitHub Pages, kiểm tra URL và các chương ở bản công khai, thêm link vào README và nộp Moodle. Đối chứng bằng CV theo nhóm thuộc tính trùng hoặc chọn lại chiến lược điền trong từng fold là các nghiên cứu mở rộng.
+Phần B IMDb đã tạm chốt qua Linear SVM. Mục nâng cao tái cân bằng Adult đã hoàn thành ở §9. [Checklist IMDb](KIEM_TRA_PHAN_B.md) Sau khi hoàn thiện cuốn sách, cần xuất bản trên GitHub Pages, kiểm tra URL và các chương ở bản công khai, thêm link vào README và nộp Moodle. Đối chứng bằng CV theo nhóm thuộc tính trùng hoặc chọn lại chiến lược điền trong từng fold là các nghiên cứu mở rộng.
