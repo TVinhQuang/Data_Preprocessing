@@ -23,7 +23,7 @@ Một bài đánh giá có thể xuất hiện bao nhiêu lần, và cùng một
 
 Khi bỏ HTML, token `br` còn xuất hiện bao nhiêu lần? Giữ chữ trong hashtag và giữ điểm như `1/10` ảnh hưởng thế nào đến từ vựng? Chương tiền xử lý đo từng thay đổi trên 25.000 bài train. Sau khi chốt quy tắc, chương đối chiếu các bài có cùng nội dung trong và giữa hai tập, rồi lưu cả bản gốc, bản còn dấu câu và bản sạch. [Chuẩn hóa văn bản IMDb](06_text_preprocessing.ipynb)
 
-Khi đổi đơn vị từ cả câu sang từ, ký tự hoặc mảnh từ BPE, cùng một review sẽ dài bao nhiêu token? Mục 2 đặt bốn cách tách cạnh nhau và đo bao nhiêu lượt token trên test chưa từng xuất hiện ở train. {ref}`So sánh tokenization <imdb-tokenization>`
+Khi đổi đơn vị từ cả câu sang từ, ký tự hoặc mảnh từ BPE, cùng một review sẽ dài bao nhiêu token? Mục 2 đặt bốn cách tách cạnh nhau và đo bao nhiêu lượt token trên test chưa từng xuất hiện ở train. Bản sách này dùng BPE tự cài bằng Python. Các quy tắc gộp được học trên train và giữ cố định khi tách test. Đề nêu `tokenizers` của Hugging Face ở mục subword nhưng không liệt kê riêng gói này trong danh sách thư viện. Đồ án chọn cách tự cài theo hướng dẫn chung của giảng viên về thư viện. {ref}`So sánh tokenization và căn cứ chọn BPE <imdb-tokenization>`
 
 Nếu xóa `not` khỏi `not good`, mô hình còn phân biệt được gì từ cụm này? Mục 3 đo số token bị loại, thông tin tương hỗ với nhãn cảm xúc và macro-F1 của Naive Bayes trước và sau khi bỏ stop words. {ref}`Đánh giá stop words <imdb-stop-words>`
 

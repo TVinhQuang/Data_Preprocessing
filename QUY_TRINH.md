@@ -72,8 +72,8 @@
 - [x] Hai chương Adult và EDA IMDb đã chạy từ kernel sạch ở các lần trước, lần lượt 14/14, 33/33 và 22/22 ô. BPE đã được kiểm tra trên 500 corpus và MI trên 100 ma trận. Với phần POS, chương 06 đã chạy liền mạch 45/45 ô trong 2.316,5 giây. Kiểm thử trên 40 bài nhân tạo, 200 ánh xạ ngẫu nhiên và trường hợp một dạng thuộc nhiều nhóm đều đạt. Đã đối chiếu điểm A–D cũ, SD mẫu, trung bình và ma trận OOF cho hai thí nghiệm. Cả 50 lượt fit hội tụ.
 - [x] Mục 5.1–5.3 đã được đối chiếu trên 24 review ở từng bậc, toàn bộ IDF và 25.000 khóa review. Khi bổ sung Mục 5.4–5.9, toàn chương 06 chạy 57/57 ô từ kernel sạch trong 1.656 giây. 300 phép đối chiếu corpus/bậc đạt. Số liệu thật khớp phép đếm bằng CSC và cắt cột CSR độc lập. Mã kiểm tra 98 ô đã chốt khớp, gồm cả output. Sách build với `--warningiserror`, 90 bảng và 29 hình HTML khớp output.
 - [x] Kiểm định bản cuối trên bốn kernel mới, 196/196 ô code chạy thành công. Build Jupyter Book từ output đã lưu với cảnh báo coi là lỗi, đối chiếu mười dòng số liệu và 18 liên kết trong chương tổng kết.
-- [ ] Xuất bản Jupyter Book và kiểm tra URL GitHub Pages.
+- [x] Xuất bản ngày 04/12/2026. Đã so khớp sáu trang và 70 tệp hình, CSS, JavaScript cùng tài nguyên liên quan với bản build và kiểm tra đủ 18 liên kết trong tổng kết. [Jupyter Book công khai](https://tvinhquang.github.io/Data_Preprocessing/) · [Lần triển khai](https://github.com/TVinhQuang/Data_Preprocessing/actions/runs/47231621101)
 - [x] Ở Mục 5.19, 71/71 ô code của chương 06 đã chạy trong 1.899,3 giây từ một kernel sạch. CBOW tái lập đúng trọng số. Kiểm tra độc lập đạt 200 batch gradient, 200 corpus context, 320 cosine tham chiếu và bốn ma trận review bằng số đếm thưa. Đã xác minh SHA-256 của các thành phần gói, khóa hàng hai split, 12 phiên bản thư viện và toàn bộ 104 bảng, 31 hình trong HTML.
-- [ ] Nộp một link GitHub Pages của cuốn book lên Moodle.
+- [ ] Nộp duy nhất [link trang đầu của Jupyter Book](https://tvinhquang.github.io/Data_Preprocessing/) lên Moodle.
 
-Cập nhật ngày 03/12/2026. Khi hoàn thành hoặc chuyển bước, cập nhật dòng trạng thái tương ứng và việc cần làm ở đầu trang. [Đề bài và tiêu chí chấm](preprocessing.md)
+Cập nhật ngày 04/12/2026. Khi hoàn thành hoặc chuyển bước, cập nhật dòng trạng thái tương ứng và việc cần làm ở đầu trang. [Đề bài và tiêu chí chấm](preprocessing.md)

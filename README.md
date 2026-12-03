@@ -4,14 +4,16 @@
 
 Môn Khai thác dữ liệu ứng dụng.
 
-Phần A khảo sát tiền xử lý dữ liệu bảng Adult Census Income cho bài toán phân loại thu nhập trên 50.000 USD/năm. Adult có 32.561 dòng train, 16.281 dòng test và 14 thuộc tính đầu vào. Phần B khảo sát các bài đánh giá phim IMDb, bắt đầu bằng số bài theo nhãn và phân phối độ dài của văn bản gốc. [Adult tại UCI](https://archive.ics.uci.edu/dataset/2/adult) · [IMDb tại Stanford](https://ai.stanford.edu/~amaas/data/sentiment/)
+**[Đọc Jupyter Book trên GitHub Pages](https://tvinhquang.github.io/Data_Preprocessing/)** · [Tổng kết kết quả Adult và IMDb](https://tvinhquang.github.io/Data_Preprocessing/report.html)
+
+Phần A khảo sát tiền xử lý dữ liệu bảng Adult Census Income cho bài toán phân loại thu nhập trên 50.000 USD/năm. Adult có 32.561 dòng train, 16.281 dòng test và 14 thuộc tính đầu vào. Phần B dùng 25.000 review train và 25.000 review test của IMDb để khảo sát các bước xử lý văn bản và so sánh TF-IDF với MiniLM trong phân loại cảm xúc. [Adult tại UCI](https://archive.ics.uci.edu/dataset/2/adult) · [IMDb tại Stanford](https://ai.stanford.edu/~amaas/data/sentiment/)
 
 | Chương | Nội dung |
 |---|---|
 | [01 · Khám phá Adult](book/01_EDA_tabular.ipynb) | Phân phối, tương quan, cơ chế thiếu và đối chiếu hai cách ghi học vấn. |
 | [02 · Tiền xử lý Adult](book/02_preprocessing_tabular.ipynb) | Điền khuyết, ngoại lai, chuẩn hóa, mã hóa, chọn đặc trưng và các phép chiếu PCA, t-SNE, UMAP. Mục 9 so sánh sáu cách dự đoán bằng Logistic Regression, gồm ba cách lấy mẫu, Class Weight Balanced và baseline ở hai ngưỡng. |
 | [03 · Khám phá IMDb](book/03_EDA_text.ipynb) | Kiểm tra cấu trúc và trùng lặp của hai tập. Trên train, so sánh độ dài bằng Mann–Whitney U, đối chiếu top 50 từ và kiểm tra bố cục word cloud tự vẽ bằng Matplotlib. So sánh TTR toàn lớp với 10 lần rút 100.000 token mỗi lớp và phân tích đường hạng–tần suất Zipf. Mục 4 tổng kết kết quả cùng những giới hạn cần lưu ý khi tiền xử lý. |
-| [06 · Tiền xử lý IMDb](book/06_text_preprocessing.ipynb) | Mục 1 đo tác động của chín bước làm sạch. Mục 2 so sánh bốn tokenizer và kích thước BPE. Mục 3 đánh giá ba chính sách stop words qua MI, dự đoán ngoài fold và test không trùng train. Mục 4 so sánh token gốc, Porter, Snowball, WordNet danh từ và WordNet theo POS. Mục 4.6–4.11 có nhóm từ bị gộp, chi phí xử lý, điểm Logistic Regression và ma trận nhầm lẫn ngoài fold cho cả hai chính sách giữ/lọc từ dừng. Mục 5.1–5.3 so sánh số chiều và độ thưa của BoW và TF-IDF cho unigram, bigram và trigram. |
+| [06 · Tiền xử lý IMDb](book/06_text_preprocessing.ipynb) | Mục 1 đo tác động của chín bước làm sạch. Mục 2 so sánh bốn tokenizer và kích thước BPE. Mục 3 đánh giá ba chính sách stop words qua MI, dự đoán ngoài fold và test không trùng train. Mục 4 so sánh token gốc, Porter, Snowball, WordNet danh từ và WordNet theo POS. Mục 4.6–4.11 có nhóm từ bị gộp, chi phí xử lý, điểm Logistic Regression và ma trận nhầm lẫn ngoài fold cho cả hai chính sách giữ/lọc từ dừng. Mục 5.1–5.41 đi từ BoW và TF-IDF đến Word2Vec và MiniLM, với so sánh cosine, silhouette, phân cụm K-Means và đánh giá Linear SVM trên test. |
 
 [Trang giới thiệu sách](book/index.md) · [Tổng kết và thảo luận](book/report.md) · [Đề và rubric](preprocessing.md) · [Đối chiếu Phần A](KIEM_TRA_PHAN_A.md) · [Đối chiếu Phần B](KIEM_TRA_PHAN_B.md) · [Quy trình đồ án](QUY_TRINH.md)
 
@@ -129,6 +131,18 @@ $env:PYTHONUTF8 = '1'
 ```
 
 Mở `book/_build/html/index.html` trong trình duyệt. Thứ tự các chương nằm trong `book/_toc.yml`. Lệnh build dùng output đã lưu trong notebook. Khi sửa mã phân tích, chạy lại notebook trước khi dựng sách.
+
+### Xuất bản lại trên GitHub Pages
+
+Kho dùng thư mục gốc của nhánh `gh-pages` để phục vụ HTML tại cùng một địa chỉ. Từ nhánh `main`, sau khi lệnh build thành công, chạy các lệnh sau với tài khoản có quyền đẩy lên kho. Công cụ `ghp-import` chỉ phục vụ xuất bản.
+
+```powershell
+.\.venv-book\Scripts\python.exe -m pip install ghp-import==2.1.0
+git fetch origin
+.\.venv-book\Scripts\ghp-import.exe -n -p -m "Publish Jupyter Book" book/_build/html
+```
+
+Ngày 04/12/2026, cả sáu trang công khai khớp bản HTML cục bộ. Hai bảng tổng kết có đủ sáu dòng Adult và bốn dòng IMDb. Cả 18 liên kết tới mục kết quả gốc và 46 hình trong bốn chương đều đã được kiểm tra trực tiếp trên Pages. [Lần triển khai trên GitHub](https://github.com/TVinhQuang/Data_Preprocessing/actions/runs/47231621101)
 
 Hai chương Adult và chương EDA IMDb đã chạy từ kernel sạch ở các lần trước, lần lượt 14/14, 33/33 và 22/22 ô code. Chương 06 với phần POS đã chạy liền mạch 45/45 ô từ kernel sạch trong 2.316,5 giây. Cả 50 lượt fit Logistic Regression đã hội tụ, mỗi review train có đúng một dự đoán ngoài fold cho từng cấu hình và chính sách. WordNet danh từ và WordNet + POS đạt macro-F1 trung bình lần lượt 0,88219 và 0,87919 trong thí nghiệm chính.
 

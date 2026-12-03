@@ -1,6 +1,6 @@
 # Đối chiếu Phần A · Adult Census Income
 
-Cập nhật ngày 03/12/2026. **Phần A đủ điều kiện tạm chốt.** Các lần chạy sạch của hai chương được ghi theo từng phiên bản bên dưới. Ở lần kiểm định toàn sách ngày 03/12/2026, chương 01 và 02 chạy liền mạch trong hai kernel mới, lần lượt đạt 14/14 và 47/47 ô code. Bảng ngưỡng, bảng metric và bảng kiểm thử của §9 khớp bản nghiên cứu đã chốt. Bản Jupyter Book cục bộ đã qua kiểm tra HTML. Trong 24 tiêu chí dưới đây có 22 đạt, một đạt một phần vì còn xuất bản GitHub Pages, và một mục nâng cao đã thực hiện.
+Cập nhật ngày 04/12/2026. **Phần A đủ điều kiện tạm chốt.** Các lần chạy sạch của hai chương được ghi theo từng phiên bản bên dưới. Ở lần kiểm định toàn sách ngày 03/12/2026, chương 01 và 02 chạy liền mạch trong hai kernel mới, lần lượt đạt 14/14 và 47/47 ô code. Bảng ngưỡng, bảng metric và bảng kiểm thử của §9 khớp bản nghiên cứu đã chốt. Bản Jupyter Book đã được xuất bản và kiểm tra trên GitHub Pages. Trong 24 tiêu chí dưới đây có 23 mục đạt và một mục nâng cao đã thực hiện.
 
 Bảng dùng số mục in trong từng notebook. **01** là chương EDA, **02** là chương tiền xử lý. Ba nhóm điểm Phần A lần lượt là EDA và MCAR (10%), ngoại lai và mã hóa (10%), chọn đặc trưng và CV F1 (10%). Các kỹ thuật bắt buộc trong nội dung đề cũng được đối chiếu dưới đây. [Đề và rubric](preprocessing.md) · [Notebook 01](book/01_EDA_tabular.ipynb) · [Notebook 02](book/02_preprocessing_tabular.ipynb)
 
@@ -31,7 +31,7 @@ Bảng dùng số mục in trong từng notebook. **01** là chương EDA, **02*
 | Kết quả định lượng được in/hiển thị và có biến Python để tra | 01 §2.2, 02 §5.3.1, §6.1, §7.1, §8.4–8.5 | Đạt | Output có bảng Levene chi tiết và các mốc F1, p, RMSE, VIF, KS khớp bản trước ở độ chính xác đã in. Điểm của ba phép chiếu nằm trong `projection_scores8`. |
 | Phạm vi đánh giá và diễn giải về leakage | 01 §1, 02 §5, §7.2, §8.1–8.5 | Đạt | Đã chỉ rõ validation từng tham gia chọn cách điền, các thống kê được học lại trong fold, và mỗi dòng train được chấm một lần. CV đánh giá bộ chọn dưới chiến lược điền cố định. |
 | Mã Python, hướng dẫn môi trường, khả năng tái tạo | README, requirements.txt, hai notebook | Đạt | Môi trường mới dùng CPython 3.12.10, biệt lập khỏi site-packages hệ thống. Cài đúng các phiên bản trong requirements và pip check thành công. Hai notebook chạy hết từ hai kernel mới. |
-| Cấu trúc nguồn book, README nộp bài, build và GitHub Pages | book/index.md, cấu hình, mục lục, README | Đạt một phần | Có tên và MSSV, lệnh cài/chạy/build, trang đầu và hai chương Adult. Bản build cục bộ đạt. Còn xuất bản và kiểm tra link GitHub Pages khi hoàn thiện cuốn sách. |
+| Cấu trúc nguồn book, README nộp bài, build và GitHub Pages | book/index.md, cấu hình, mục lục, README | Đạt | README có họ tên, MSSV, nguồn dữ liệu và lệnh cài, chạy, build. Trang đầu, hai chương Adult và tổng kết đã được kiểm tra qua HTTPS ngày 04/12/2026. [Mở sách](https://tvinhquang.github.io/Data_Preprocessing/) |
 
 Ở phiên bản trước khi thêm §9.6, Mục 9 đã chạy trong một kernel kiểm chứng riêng và tái hiện khi chạy toàn bộ 39 ô code của chương 02 từ kernel sạch. Đã tính lại các chỉ số từ 130.244 dự đoán ngoài fold và 65.124 dự đoán test. Hai lượt khớp dự đoán, số mẫu và các chỉ số. Bản sách cục bộ có 5 bảng và 1 hình cho Mục 9.
 
@@ -86,4 +86,4 @@ Lần cập nhật bảng Levene ở §7.1 đã chạy lại ba ô nạp Adult, 
 
 ## Phần còn lại trước khi nộp
 
-Phần B IMDb đã tạm chốt qua Linear SVM. Mục nâng cao tái cân bằng Adult đã hoàn thành ở §9. [Checklist IMDb](KIEM_TRA_PHAN_B.md) Sau khi hoàn thiện cuốn sách, cần xuất bản trên GitHub Pages, kiểm tra URL và các chương ở bản công khai, thêm link vào README và nộp Moodle. Đối chứng bằng CV theo nhóm thuộc tính trùng hoặc chọn lại chiến lược điền trong từng fold là các nghiên cứu mở rộng.
+Phần B IMDb đã tạm chốt qua Linear SVM. Mục nâng cao tái cân bằng Adult đã hoàn thành ở §9. [Checklist IMDb](KIEM_TRA_PHAN_B.md) Sách đã xuất bản, link đã có trong README. Bước bàn giao còn lại là nộp một link trang đầu trên Moodle. Đối chứng bằng CV theo nhóm thuộc tính trùng hoặc chọn lại chiến lược điền trong từng fold là các nghiên cứu mở rộng.
