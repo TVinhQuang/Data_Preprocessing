@@ -4,7 +4,7 @@
 
 **Phần (a) · Tiền xử lý.** Đã hoàn tất Mục 5–9. Bảng năm lần che ở Mục 5.3.1 đã hiển thị đủ. Nhận xét cuối Mục 8 khớp với bảng F1 và kết quả của ba phép chiếu. Mục 9 so sánh năm mô hình Logistic Regression và sáu cấu hình dự đoán trên cùng test UCI. Mục 9.12 tổng kết Phần A. [Mở notebook tiền xử lý Adult](book/02_preprocessing_tabular.ipynb)
 
-**Phần (b) · IMDb.** Tạm chốt đến Mục 5.41. Ngày 03/12/2026, tác giả xác nhận đã chạy lại toàn bộ notebook thành công bằng kernel `.venv-book`. Checklist ghi bằng chứng cho từng yêu cầu và lý do dự án tự cài BPE. [Đối chiếu Phần B](KIEM_TRA_PHAN_B.md) · [Khám phá IMDb](book/03_EDA_text.ipynb) · [Tiền xử lý IMDb](book/06_text_preprocessing.ipynb)
+**Phần (b) · IMDb.** Tạm chốt đến Mục 5.41. Ngày 03/12/2026, tác giả xác nhận đã chạy lại toàn bộ notebook thành công bằng kernel `.venv-book`. Ngày 04/12/2026, tác giả cập nhật xác nhận của giảng viên cho phép tự cài BPE và chốt cách triển khai ở Mục 2. [Đối chiếu Phần B](KIEM_TRA_PHAN_B.md) · [Khám phá IMDb](book/03_EDA_text.ipynb) · [Tiền xử lý IMDb](book/06_text_preprocessing.ipynb)
 
 Đã bổ sung bốn phần số liệu, làm rõ việc chọn cách điền và đơn vị đánh giá theo dòng. Dự án có trang giới thiệu và mục lục cho hai chương Adult. [Checklist, kết quả kiểm tra leakage và bằng chứng chạy lại](KIEM_TRA_PHAN_A.md)
 

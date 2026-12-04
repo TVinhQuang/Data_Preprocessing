@@ -1,6 +1,6 @@
 # Đối chiếu Phần B · Văn bản IMDb
 
-**Tạm chốt ngày 03/12/2026.** Hai chương IMDb đã có kết quả cho cả ba nhóm tiêu chí 10% của phần văn bản, bao gồm so sánh Sentence Transformer bằng K-Means và Linear SVM. Điểm cần phân biệt khi đối chiếu nguyên văn đề là lựa chọn tự cài BPE. [Đề và rubric](preprocessing.md) · [Chương 03 · Text EDA](book/03_EDA_text.ipynb) · [Chương 06 · Tiền xử lý văn bản](book/06_text_preprocessing.ipynb)
+**Cập nhật ngày 04/12/2026.** Hai chương IMDb đã có kết quả cho cả ba nhóm tiêu chí 10% của phần văn bản, bao gồm so sánh Sentence Transformer bằng K-Means và Linear SVM. Phần BPE đã chốt sau khi giảng viên xác nhận cho phép tự cài. [Đề và rubric](preprocessing.md) · [Chương 03 · Text EDA](book/03_EDA_text.ipynb) · [Chương 06 · Tiền xử lý văn bản](book/06_text_preprocessing.ipynb)
 
 | Yêu cầu | Vị trí | Đánh giá và bằng chứng |
 |---|---|---|
@@ -10,7 +10,7 @@
 | Đồ thị log–log và đánh giá Zipf | 03 §3.4 và §4 | Đạt. Có đồ thị và bảng ước lượng. Trên hạng 10–1.000, số mũ là 1,081 với neg và 1,060 với pos. |
 | Chuẩn hóa và đo tác động của từng bước | 06 §1.1–1.8 | Đạt. Có chính sách cho HTML, chữ thường, URL, mention, hashtag, số và khoảng trắng. Từng bước có thống kê từ vựng và độ dài. Sau toàn bộ pipeline, từ vựng train giảm từ 100.965 xuống 80.723 dạng. |
 | Bốn chiến lược tokenization, kích thước từ vựng, OOV test và độ dài trung bình | 06 §2.1–2.10 | Đạt về thuật toán và số đo. Có Treebank, Punkt, character và BPE. OOV theo lượt trên test của thiết kế chính lần lượt là 0,906080%, 96,438536%, 0,000045% và 0,000183%. Câu mới nguyên văn được tính OOV ở cấp câu. |
-| Công cụ cho subword BPE | 06 §2.2, §2.6–2.8 | Bản xuất bản ngày 04/12/2026 dùng BPE tự cài bằng Python. Đề nêu Hugging Face `tokenizers` ở dòng 309–312 nhưng không liệt kê riêng gói này ở dòng 338–341. Chương học quy tắc gộp trên train, kiểm thử trên dữ liệu nhân tạo và phân biệt OOV quan sát với token lạ của mô hình. Đây là lựa chọn của tác giả theo hướng dẫn chung về thư viện. Giảng viên chưa xác nhận riêng trường hợp BPE. |
+| Công cụ cho subword BPE | 06 §2.2, §2.6–2.8 | Đạt. Giảng viên đã cho phép đồ án tự cài BPE. Bản cài đặt Python học quy tắc gộp trên train và dùng lại khi tách test. Chương có kiểm thử trên dữ liệu nhân tạo và báo cáo riêng OOV theo từ vựng quan sát và tỷ lệ token lạ của mô hình. |
 | Stop words, kích thước từ vựng, MI trung bình và Naive Bayes | 06 §3.1–3.11 | Đạt. Ba chính sách dùng cùng năm fold có nhóm. Macro-F1 CV lần lượt là 0,84393 khi giữ toàn bộ từ, 0,85805 khi dùng danh sách từ dừng và 0,85840 khi bảo toàn thêm phủ định. Có bảng MI theo bit và diễn giải giới hạn. |
 | Porter, Snowball, WordNet, collision rate và Logistic Regression 5-fold | 06 §4.1–4.11 | Đạt. Có baseline, hai stemmer, WordNet danh từ và WordNet với POS. Các bảng phân biệt tỷ lệ dạng nguồn tham gia nhóm gộp, mức giảm từ vựng và hiệu năng phân loại. |
 | BoW, TF-IDF với unigram, bigram, trigram và Word2Vec học trên train | 06 §5.1–5.19 | Đạt. Sáu ma trận n-gram có số chiều, NNZ, độ thưa và dung lượng CSR. Word2Vec CBOW tự cài có thống kê ma trận, kiểm thử và so sánh mean pooling với pooling có trọng số IDF. |
